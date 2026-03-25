@@ -7,76 +7,92 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0c10; --bg2: #111318; --bg3: #181b22;
-    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
-    --text: #e8eaf0; --text2: #8a8fa8; --text3: #555a6e;
-    --accent: #4f9cf9; --accent2: #7c5cfc;
-    --green: #2dd4a0; --amber: #f5a623; --red: #f25f5c; --neutral: #6b7280;
+    --bg: #f5f6f8; --bg2: #ffffff; --bg3: #f0f1f4;
+    --border: rgba(0,0,0,0.07); --border2: rgba(0,0,0,0.12);
+    --text: #1a1d26; --text2: #4a4f66; --text3: #9096b0;
+    --accent: #2563eb; --accent2: #7c3aed;
+    --green: #059669; --amber: #d97706; --red: #dc2626; --neutral: #6b7280;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 13px; }
 
-  .header { display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--border); background:var(--bg); position:sticky; top:0; z-index:100; }
-  .logo { display:flex; align-items:center; gap:10px; font-family:'DM Mono',monospace; font-size:14px; font-weight:500; letter-spacing:0.05em; }
-  .logo-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:pulse 2s ease-in-out infinite; }
+  .header { display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--border); background:var(--bg2); position:sticky; top:0; z-index:100; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+  .logo { display:flex; align-items:center; gap:10px; font-family:'DM Mono',monospace; font-size:14px; font-weight:500; letter-spacing:0.05em; color:var(--text); }
+  .logo-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); animation:pulse 2s ease-in-out infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
   .header-right { display:flex; align-items:center; gap:12px; }
   .last-updated { color:var(--text3); font-size:11px; font-family:'DM Mono',monospace; }
-  .btn { padding:6px 14px; border-radius:6px; font-size:12px; cursor:pointer; transition:all 0.2s; font-family:'Noto Sans JP',sans-serif; border:none; }
-  .btn-blue { background:rgba(79,156,249,0.1); border:1px solid rgba(79,156,249,0.3); color:var(--accent); }
-  .btn-blue:hover { background:rgba(79,156,249,0.2); }
+  .btn { padding:6px 14px; border-radius:6px; font-size:12px; cursor:pointer; transition:all 0.2s; font-family:'Noto Sans JP',sans-serif; }
+  .btn-blue { background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.2); color:var(--accent); }
+  .btn-blue:hover { background:rgba(37,99,235,0.14); }
   .btn-blue:disabled { opacity:0.5; cursor:not-allowed; }
-  .btn-green { background:rgba(45,212,160,0.12); border:1px solid rgba(45,212,160,0.3); color:var(--green); }
-  .btn-green:hover { background:rgba(45,212,160,0.22); }
+  .btn-green { background:rgba(5,150,105,0.08); border:1px solid rgba(5,150,105,0.2); color:var(--green); }
+  .btn-green:hover { background:rgba(5,150,105,0.14); }
 
   .layout { display:grid; grid-template-columns:220px 1fr; min-height:calc(100vh - 57px); }
 
-  .sidebar { border-right:1px solid var(--border); padding:20px 0; background:var(--bg); }
+  .sidebar { border-right:1px solid var(--border); padding:20px 0; background:var(--bg2); }
   .sidebar-label { padding:0 20px 8px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3); font-weight:500; }
   .sidebar-section { margin-bottom:24px; }
   .nav-item { display:flex; align-items:center; justify-content:space-between; padding:9px 20px; cursor:pointer; transition:background 0.15s; border-left:2px solid transparent; }
-  .nav-item:hover { background:rgba(255,255,255,0.03); }
-  .nav-item.active { background:rgba(79,156,249,0.08); border-left-color:var(--accent); }
+  .nav-item:hover { background:rgba(0,0,0,0.03); }
+  .nav-item.active { background:rgba(37,99,235,0.06); border-left-color:var(--accent); }
   .nav-item-left { display:flex; align-items:center; gap:10px; }
   .nav-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
   .nav-name { font-size:13px; color:var(--text2); }
-  .nav-item.active .nav-name { color:var(--text); }
-  .nav-count { font-family:'DM Mono',monospace; font-size:11px; color:var(--text3); background:rgba(255,255,255,0.05); padding:2px 7px; border-radius:10px; }
+  .nav-item.active .nav-name { color:var(--accent); font-weight:500; }
+  .nav-count { font-family:'DM Mono',monospace; font-size:11px; color:var(--text3); background:rgba(0,0,0,0.05); padding:2px 7px; border-radius:10px; }
 
   .main { padding:24px 28px; overflow-y:auto; }
 
   .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
-  .stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+  .stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
   .stat-label { font-size:11px; color:var(--text3); margin-bottom:6px; }
   .stat-value { font-size:26px; font-weight:700; font-family:'DM Mono',monospace; }
   .stat-sub { font-size:11px; color:var(--text3); margin-top:4px; }
 
+  /* 検索＋日付フィルター */
+  .filter-bar { display:flex; align-items:center; gap:10px; margin-bottom:20px; background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:12px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+  .search-wrap { flex:1; position:relative; }
+  .search-icon { position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--text3); font-size:14px; pointer-events:none; }
+  .search-input { width:100%; padding:8px 10px 8px 32px; border-radius:6px; border:1px solid var(--border2); background:var(--bg3); color:var(--text); font-size:13px; font-family:'Noto Sans JP',sans-serif; outline:none; transition:border-color 0.15s; }
+  .search-input:focus { border-color:var(--accent); background:var(--bg2); }
+  .search-input::placeholder { color:var(--text3); }
+  .search-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text3); cursor:pointer; font-size:14px; padding:2px 4px; display:none; }
+  .date-filters { display:flex; gap:4px; flex-shrink:0; }
+  .date-btn { padding:7px 14px; border-radius:6px; font-size:12px; cursor:pointer; border:1px solid var(--border2); background:transparent; color:var(--text3); transition:all 0.15s; font-family:'Noto Sans JP',sans-serif; white-space:nowrap; }
+  .date-btn:hover { background:rgba(0,0,0,0.04); color:var(--text2); }
+  .date-btn.active { background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.3); color:var(--accent); font-weight:500; }
+
+  /* 検索結果ハイライト */
+  .highlight { background:rgba(37,99,235,0.12); color:var(--accent); border-radius:2px; padding:0 1px; }
+
   .sentiment-row { display:grid; grid-template-columns:1fr 280px; gap:14px; margin-bottom:24px; }
-  .sentiment-card { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:18px; }
+  .sentiment-card { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
   .sentiment-card-title { font-size:12px; color:var(--text2); font-weight:500; margin-bottom:14px; }
   .sent-bars { display:flex; flex-direction:column; gap:10px; }
   .sent-row-header { display:flex; justify-content:space-between; margin-bottom:4px; }
   .sent-row-label { font-size:12px; color:var(--text2); }
   .sent-row-val { font-size:12px; font-family:'DM Mono',monospace; color:var(--text3); }
-  .sent-bar-bg { height:4px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden; }
+  .sent-bar-bg { height:4px; background:rgba(0,0,0,0.06); border-radius:2px; overflow:hidden; }
   .sent-bar-fill { height:100%; border-radius:2px; transition:width 0.8s ease; }
 
-  .analysis-card { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:18px; }
+  .analysis-card { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:18px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
   .analysis-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  .keyword-badge { font-size:10px; padding:3px 9px; border-radius:20px; background:rgba(45,212,160,0.15); color:var(--green); font-family:'DM Mono',monospace; }
+  .keyword-badge { font-size:10px; padding:3px 9px; border-radius:20px; background:rgba(5,150,105,0.1); color:var(--green); font-family:'DM Mono',monospace; }
   .analysis-body { font-size:13px; color:var(--text2); line-height:1.7; min-height:40px; }
   .analysis-footer { display:flex; align-items:center; gap:10px; margin-top:12px; }
 
-  .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; margin-top:24px; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; margin-top:8px; }
   .section-title { font-size:13px; font-weight:500; color:var(--text2); }
   .tabs { display:flex; gap:2px; margin-bottom:16px; flex-wrap:wrap; }
   .tab { padding:7px 14px; border-radius:6px; cursor:pointer; font-size:12px; color:var(--text3); transition:all 0.15s; }
-  .tab:hover { color:var(--text2); background:rgba(255,255,255,0.03); }
-  .tab.active { background:rgba(79,156,249,0.1); color:var(--accent); }
+  .tab:hover { color:var(--text2); background:rgba(0,0,0,0.04); }
+  .tab.active { background:rgba(37,99,235,0.08); color:var(--accent); font-weight:500; }
 
   .news-grid { display:flex; flex-direction:column; gap:8px; margin-bottom:28px; }
-  .news-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:14px 16px; display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:start; cursor:pointer; transition:border-color 0.15s,background 0.15s; text-decoration:none; }
-  .news-card:hover { border-color:var(--border2); background:var(--bg3); }
+  .news-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:14px 16px; display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:start; cursor:pointer; transition:border-color 0.15s,box-shadow 0.15s; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+  .news-card:hover { border-color:var(--border2); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
   .news-cat-bar { width:4px; border-radius:2px; align-self:stretch; flex-shrink:0; }
   .news-source-row { display:flex; align-items:center; gap:8px; margin-bottom:5px; flex-wrap:wrap; }
   .news-source { font-size:10px; font-family:'DM Mono',monospace; color:var(--text3); text-transform:uppercase; letter-spacing:0.06em; }
@@ -85,16 +101,18 @@
   .news-summary { font-size:11px; color:var(--text3); line-height:1.5; }
   .news-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; min-width:80px; }
   .sentiment-badge { font-size:10px; padding:3px 9px; border-radius:20px; font-family:'DM Mono',monospace; white-space:nowrap; }
-  .sent-pos { background:rgba(45,212,160,0.12); color:var(--green); }
-  .sent-neg { background:rgba(242,95,92,0.12); color:var(--red); }
-  .sent-neu { background:rgba(107,114,128,0.12); color:var(--neutral); }
+  .sent-pos { background:rgba(5,150,105,0.1); color:var(--green); }
+  .sent-neg { background:rgba(220,38,38,0.1); color:var(--red); }
+  .sent-neu { background:rgba(107,114,128,0.1); color:var(--neutral); }
   .news-time { font-size:10px; color:var(--text3); font-family:'DM Mono',monospace; }
 
+  .no-results { text-align:center; padding:40px 20px; color:var(--text3); font-size:13px; }
+  .no-results-keyword { color:var(--accent); font-weight:500; }
+
   .loading-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; gap:16px; color:var(--text3); }
-  .spinner { width:24px; height:24px; border:2px solid rgba(79,156,249,0.2); border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite; }
+  .spinner { width:24px; height:24px; border:2px solid rgba(37,99,235,0.15); border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite; }
   @keyframes spin { to{transform:rotate(360deg)} }
-  .empty-state { text-align:center; padding:60px 20px; color:var(--text3); font-size:13px; }
-  .error-banner { background:rgba(242,95,92,0.1); border:1px solid rgba(242,95,92,0.2); border-radius:8px; padding:12px 16px; margin-bottom:16px; color:var(--red); font-size:12px; display:none; }
+  .error-banner { background:rgba(220,38,38,0.06); border:1px solid rgba(220,38,38,0.15); border-radius:8px; padding:12px 16px; margin-bottom:16px; color:var(--red); font-size:12px; display:none; }
 
   ::-webkit-scrollbar { width:4px; }
   ::-webkit-scrollbar-track { background:transparent; }
@@ -120,19 +138,19 @@
         <span class="nav-count" id="count-all">—</span>
       </div>
       <div class="nav-item" onclick="filterCategory('TRUSTART露出',this)">
-        <div class="nav-item-left"><div class="nav-dot" style="background:#c084fc"></div><span class="nav-name">TRUSTART露出</span></div>
+        <div class="nav-item-left"><div class="nav-dot" style="background:#7c3aed"></div><span class="nav-name">TRUSTART露出</span></div>
         <span class="nav-count" id="count-trustart">—</span>
       </div>
       <div class="nav-item" onclick="filterCategory('競合',this)">
-        <div class="nav-item-left"><div class="nav-dot" style="background:#4f9cf9"></div><span class="nav-name">競合他社動向</span></div>
+        <div class="nav-item-left"><div class="nav-dot" style="background:#2563eb"></div><span class="nav-name">競合他社動向</span></div>
         <span class="nav-count" id="count-competitor">—</span>
       </div>
       <div class="nav-item" onclick="filterCategory('業界ニュース',this)">
-        <div class="nav-item-left"><div class="nav-dot" style="background:#2dd4a0"></div><span class="nav-name">業界ニュース</span></div>
+        <div class="nav-item-left"><div class="nav-dot" style="background:#059669"></div><span class="nav-name">業界ニュース</span></div>
         <span class="nav-count" id="count-industry">—</span>
       </div>
       <div class="nav-item" onclick="filterCategory('法律・規制',this)">
-        <div class="nav-item-left"><div class="nav-dot" style="background:#f5a623"></div><span class="nav-name">法律・規制</span></div>
+        <div class="nav-item-left"><div class="nav-dot" style="background:#d97706"></div><span class="nav-name">法律・規制</span></div>
         <span class="nav-count" id="count-regulation">—</span>
       </div>
     </div>
@@ -164,12 +182,12 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">TRUSTART露出</div>
-        <div class="stat-value" style="color:#c084fc" id="stat-trustart">—</div>
+        <div class="stat-value" style="color:#7c3aed" id="stat-trustart">—</div>
         <div class="stat-sub">件</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">競合動向</div>
-        <div class="stat-value" style="color:#4f9cf9" id="stat-competitor">—</div>
+        <div class="stat-value" style="color:#2563eb" id="stat-competitor">—</div>
         <div class="stat-sub">件</div>
       </div>
       <div class="stat-card">
@@ -179,15 +197,28 @@
       </div>
     </div>
 
+    <!-- 検索＋日付フィルター -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="search-input" type="text" placeholder="キーワードで検索（例：省令改正、estie）" oninput="onSearch(this.value)">
+        <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="date-filters">
+        <button class="date-btn active" id="date-all" onclick="setDateFilter('all',this)">すべて</button>
+        <button class="date-btn" id="date-today" onclick="setDateFilter('today',this)">今日</button>
+        <button class="date-btn" id="date-week" onclick="setDateFilter('week',this)">今週</button>
+        <button class="date-btn" id="date-month" onclick="setDateFilter('month',this)">今月</button>
+      </div>
+    </div>
+
     <div class="sentiment-row">
       <div class="analysis-card">
         <div class="analysis-header">
           <span class="keyword-badge">キーワード判定</span>
           <span style="font-size:12px;color:var(--text2);font-weight:500;">センチメント分析</span>
         </div>
-        <div id="analysis-content" class="analysis-body">
-          ボタンを押すと、記事タイトルのキーワードをもとにポジティブ／ネガティブ／ニュートラルを自動判定します。
-        </div>
+        <div id="analysis-content" class="analysis-body">ボタンを押すと、記事タイトルのキーワードをもとにポジティブ／ネガティブ／ニュートラルを自動判定します。</div>
         <div class="analysis-footer">
           <button class="btn btn-green" id="sentiment-btn" onclick="runSentiment()">✦ センチメント判定を実行</button>
         </div>
@@ -230,19 +261,21 @@
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbw0NqmpOCiIyhdvyMsCchv37SsXxcSRG_CteymeRPBrnyb9MoQPGe3vpf7MV5TRGt3Y/exec';
 
-// ポジティブ・ネガティブ判定キーワード
 const POS_WORDS = ['成長','拡大','資金調達','上場','新機能','発表','突破','採用','提携','受賞','好調','増加','刷新','改善','推進','前年超','加速','展開','注目','期待','初','達成','躍進','強化','連携'];
 const NEG_WORDS = ['下落','減少','問題','規制強化','制限','禁止','違反','罰則','リスク','懸念','失敗','撤退','廃止','停止','訴訟','批判','不正','低下','悪化','困難','障害','遅延','反発'];
 
 let allNews = [];
 let sentimentMap = {};
-let currentFilter = { type: 'category', value: 'all' };
+let currentCategory = 'all';
+let currentSentiment = null;
+let currentDateFilter = 'all';
+let currentKeyword = '';
 
 const CAT_COLORS = {
-  'TRUSTART露出': '#c084fc',
-  '競合':         '#4f9cf9',
-  '業界ニュース': '#2dd4a0',
-  '法律・規制':   '#f5a623',
+  'TRUSTART露出': '#7c3aed',
+  '競合':         '#2563eb',
+  '業界ニュース': '#059669',
+  '法律・規制':   '#d97706',
 };
 
 function getCatColor(cat) {
@@ -252,7 +285,7 @@ function getCatColor(cat) {
   return '#6b7280';
 }
 
-function judgesentiment(text) {
+function judgeSentiment(text) {
   let pos = 0, neg = 0;
   POS_WORDS.forEach(w => { if (text.includes(w)) pos++; });
   NEG_WORDS.forEach(w => { if (text.includes(w)) neg++; });
@@ -274,12 +307,36 @@ function timeAgo(dateStr) {
   return dateStr.substring(0, 10);
 }
 
+function isInDateRange(dateStr) {
+  if (currentDateFilter === 'all') return true;
+  const d = new Date(dateStr.replace(/\//g, '-'));
+  if (isNaN(d)) return true;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (currentDateFilter === 'today') return d >= today;
+  if (currentDateFilter === 'week') {
+    const weekStart = new Date(today);
+    weekStart.setDate(today.getDate() - today.getDay());
+    return d >= weekStart;
+  }
+  if (currentDateFilter === 'month') {
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    return d >= monthStart;
+  }
+  return true;
+}
+
+function highlightKeyword(text, keyword) {
+  if (!keyword) return text;
+  const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(escaped, 'gi'), m => `<span class="highlight">${m}</span>`);
+}
+
 async function loadData() {
   const btn = document.getElementById('refresh-btn');
   btn.disabled = true; btn.textContent = '↻ 取得中...';
   document.getElementById('error-banner').style.display = 'none';
   document.getElementById('news-list').innerHTML = `<div class="loading-state"><div class="spinner"></div><span>データを取得中...</span></div>`;
-
   try {
     const res = await fetch(GAS_URL);
     const json = await res.json();
@@ -294,7 +351,7 @@ async function loadData() {
     const b = document.getElementById('error-banner');
     b.style.display = 'block';
     b.textContent = `取得失敗: ${e.message}`;
-    document.getElementById('news-list').innerHTML = '<div class="empty-state">データを取得できませんでした</div>';
+    document.getElementById('news-list').innerHTML = '<div class="loading-state">データを取得できませんでした</div>';
   }
   btn.disabled = false; btn.textContent = '↻ 更新';
 }
@@ -344,44 +401,42 @@ function updateSentimentBars() {
   document.getElementById('count-neg').textContent = neg;
 }
 
-function runSentiment() {
-  const btn = document.getElementById('sentiment-btn');
-  btn.textContent = '判定中...';
-  btn.disabled = true;
-
-  allNews.forEach(n => {
-    sentimentMap[n.url] = judgesentiment(n.title + ' ' + (n.summary || ''));
-  });
-
-  updateSentimentBars();
+function onSearch(val) {
+  currentKeyword = val.trim();
+  document.getElementById('search-clear').style.display = currentKeyword ? 'block' : 'none';
+  currentCategory = 'all';
+  currentSentiment = null;
+  document.querySelectorAll('.nav-item, .tab').forEach(e => e.classList.remove('active'));
+  document.querySelector('.nav-item').classList.add('active');
+  document.querySelector('.tab').classList.add('active');
   renderFiltered();
+}
 
-  const pos = allNews.filter(n => sentimentMap[n.url] === 'positive').length;
-  const neg = allNews.filter(n => sentimentMap[n.url] === 'negative').length;
-  const neu = allNews.filter(n => sentimentMap[n.url] === 'neutral').length;
-  const negItems = allNews.filter(n => sentimentMap[n.url] === 'negative').slice(0, 3);
+function clearSearch() {
+  document.getElementById('search-input').value = '';
+  currentKeyword = '';
+  document.getElementById('search-clear').style.display = 'none';
+  renderFiltered();
+}
 
-  const content = document.getElementById('analysis-content');
-  content.innerHTML = `
-    判定完了（${allNews.length}件）。ポジティブ ${pos}件・ニュートラル ${neu}件・ネガティブ ${neg}件。<br><br>
-    ${neg > 0
-      ? `<span style="color:var(--red)">要注意記事：</span>${negItems.map(n => `「${n.title}」`).join('<br>')}` 
-      : '<span style="color:var(--green)">ネガティブ記事はありません。</span>'}
-  `;
-
-  btn.textContent = '✦ 再判定する';
-  btn.disabled = false;
+function setDateFilter(range, el) {
+  currentDateFilter = range;
+  document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderFiltered();
 }
 
 function filterCategory(cat, el) {
-  currentFilter = { type: 'category', value: cat };
+  currentCategory = cat;
+  currentSentiment = null;
   document.querySelectorAll('.nav-item, .tab').forEach(e => e.classList.remove('active'));
   el?.classList.add('active');
   renderFiltered();
 }
 
 function filterSentiment(sent, el) {
-  currentFilter = { type: 'sentiment', value: sent };
+  currentSentiment = sent;
+  currentCategory = 'all';
   document.querySelectorAll('.nav-item, .tab').forEach(e => e.classList.remove('active'));
   el?.classList.add('active');
   renderFiltered();
@@ -389,39 +444,82 @@ function filterSentiment(sent, el) {
 
 function renderFiltered() {
   let items = allNews;
-  if (currentFilter.type === 'category' && currentFilter.value !== 'all') {
-    items = allNews.filter(n => n.category.includes(currentFilter.value));
-  } else if (currentFilter.type === 'sentiment') {
-    items = allNews.filter(n => sentimentMap[n.url] === currentFilter.value);
+
+  // カテゴリフィルター
+  if (currentCategory !== 'all') {
+    items = items.filter(n => n.category.includes(currentCategory));
   }
-  const labels = { all:'ニュース一覧', 'TRUSTART露出':'TRUSTART露出', '競合':'競合他社動向', '業界ニュース':'業界ニュース', '法律・規制':'法律・規制', positive:'ポジティブ記事', neutral:'ニュートラル記事', negative:'ネガティブ記事' };
-  document.getElementById('news-section-title').textContent = `${labels[currentFilter.value] || currentFilter.value}（${items.length}件）`;
+  // センチメントフィルター
+  if (currentSentiment) {
+    items = items.filter(n => sentimentMap[n.url] === currentSentiment);
+  }
+  // 日付フィルター
+  items = items.filter(n => isInDateRange(String(n.date)));
+  // キーワードフィルター
+  if (currentKeyword) {
+    const kw = currentKeyword.toLowerCase();
+    items = items.filter(n =>
+      n.title.toLowerCase().includes(kw) ||
+      (n.summary || '').toLowerCase().includes(kw) ||
+      n.category.toLowerCase().includes(kw) ||
+      (n.source || '').toLowerCase().includes(kw)
+    );
+  }
+
+  const dateLabels = { all:'', today:'（今日）', week:'（今週）', month:'（今月）' };
+  const catLabels = { all:'ニュース一覧', 'TRUSTART露出':'TRUSTART露出', '競合':'競合他社動向', '業界ニュース':'業界ニュース', '法律・規制':'法律・規制' };
+  const sentLabels = { positive:'ポジティブ記事', neutral:'ニュートラル記事', negative:'ネガティブ記事' };
+  const baseLabel = currentKeyword ? `「${currentKeyword}」の検索結果` : (currentSentiment ? sentLabels[currentSentiment] : (catLabels[currentCategory] || currentCategory));
+  document.getElementById('news-section-title').textContent = `${baseLabel}${dateLabels[currentDateFilter]}（${items.length}件）`;
+
   renderNews(items);
+}
+
+function runSentiment() {
+  const btn = document.getElementById('sentiment-btn');
+  btn.textContent = '判定中...'; btn.disabled = true;
+  allNews.forEach(n => { sentimentMap[n.url] = judgeSentiment(n.title + ' ' + (n.summary || '')); });
+  updateSentimentBars();
+  renderFiltered();
+  const pos = allNews.filter(n => sentimentMap[n.url] === 'positive').length;
+  const neg = allNews.filter(n => sentimentMap[n.url] === 'negative').length;
+  const neu = allNews.filter(n => sentimentMap[n.url] === 'neutral').length;
+  const negItems = allNews.filter(n => sentimentMap[n.url] === 'negative').slice(0, 3);
+  document.getElementById('analysis-content').innerHTML = `
+    判定完了（${allNews.length}件）。ポジティブ ${pos}件・ニュートラル ${neu}件・ネガティブ ${neg}件。<br><br>
+    ${neg > 0 ? `<span style="color:var(--red)">要注意記事：</span>${negItems.map(n => `「${n.title}」`).join('<br>')}` : '<span style="color:var(--green)">ネガティブ記事はありません。</span>'}
+  `;
+  btn.textContent = '✦ 再判定する'; btn.disabled = false;
 }
 
 function renderNews(items) {
   const container = document.getElementById('news-list');
-  if (items.length === 0) { container.innerHTML = '<div class="empty-state">該当する記事がありません</div>'; return; }
+  if (items.length === 0) {
+    container.innerHTML = currentKeyword
+      ? `<div class="no-results">「<span class="no-results-keyword">${currentKeyword}</span>」に一致する記事がありません</div>`
+      : '<div class="no-results">該当する記事がありません</div>';
+    return;
+  }
   container.innerHTML = items.map(n => {
     const color = getCatColor(n.category);
     const sent = sentimentMap[n.url];
-    const sentBadge = sent
-      ? `<span class="sentiment-badge ${sent==='positive'?'sent-pos':sent==='negative'?'sent-neg':'sent-neu'}">${sent==='positive'?'ポジティブ':sent==='negative'?'ネガティブ':'ニュートラル'}</span>`
-      : '';
+    const sentBadge = sent ? `<span class="sentiment-badge ${sent==='positive'?'sent-pos':sent==='negative'?'sent-neg':'sent-neu'}">${sent==='positive'?'ポジティブ':sent==='negative'?'ネガティブ':'ニュートラル'}</span>` : '';
+    const title = highlightKeyword(n.title, currentKeyword);
+    const summary = n.summary ? highlightKeyword(n.summary.substring(0,100), currentKeyword) + '...' : '';
     return `
       <a class="news-card" href="${n.url}" target="_blank" rel="noopener">
         <div class="news-cat-bar" style="background:${color}"></div>
         <div>
           <div class="news-source-row">
-            <span class="news-source">${n.source || '—'}</span>
-            <span class="cat-badge" style="background:${color}22;color:${color}">${n.category}</span>
+            <span class="news-source">${n.source||'—'}</span>
+            <span class="cat-badge" style="background:${color}18;color:${color}">${n.category}</span>
           </div>
-          <div class="news-title">${n.title}</div>
-          ${n.summary ? `<div class="news-summary">${n.summary.substring(0,100)}...</div>` : ''}
+          <div class="news-title">${title}</div>
+          ${summary ? `<div class="news-summary">${summary}</div>` : ''}
         </div>
         <div class="news-right">
           ${sentBadge}
-          <span class="news-time">${timeAgo(n.date)}</span>
+          <span class="news-time">${timeAgo(String(n.date))}</span>
         </div>
       </a>`;
   }).join('');
